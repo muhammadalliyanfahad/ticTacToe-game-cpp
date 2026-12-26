@@ -28,9 +28,9 @@ int main()
 
     //userInput
 
-    int row, column;
+    int row=-1, column=-1;
 
-    int x=row*column;
+    int x=1;
 
     while(x<=9)
     {
@@ -38,11 +38,25 @@ int main()
 
         cout<<"Player X Turn! \n";
 
-        cout<<"Enter row: ";
-        cin>>row;
+        while(row>2 || row<0)
+        {
+            cout<<"Enter row: ";
+            cin>>row;
+            if(row>2 || row<0)
+            {
+                cout<<"Invalid Input! Enter an integer in the range (0-2)!\n"; 
+            }
+        }
         
-        cout<<"Enter column: ";
-        cin>>column;
+        while(column>2 || column<0)
+        {   
+            cout<<"Enter column: ";
+            cin>>column;
+            if(column>2 || column<0)
+            {
+                cout<<"Invalid Input! Enter an integer in the range (0-2)!\n"; 
+            }
+        }
 
         grid[row][column] = 'X';
         x++;
@@ -63,12 +77,26 @@ int main()
 
         cout<<"Player O Turn! \n";
         
-        cout<<"Enter row: ";
-        cin>>row;
+        while(row>2 || row<0)
+        {
+            cout<<"Enter row: ";
+            cin>>row;
+            if(row>2 || row<0)
+            {
+                cout<<"Invalid Input! Enter an integer in the range (0-2)!\n"; 
+            }
+        }
         
-        cout<<"Enter column: ";
-        cin>>column;
-        
+        while(column>2 || column<0)
+        {
+            cout<<"Enter column: ";
+            cin>>column;
+            if(column>2 || column<0)
+            {
+                cout<<"Invalid Input! Enter an integer in the range (0-2)!\n"; 
+            }
+        }
+            
         grid[row][column] = 'O';
         x++;
         
