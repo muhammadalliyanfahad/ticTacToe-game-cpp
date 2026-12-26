@@ -7,6 +7,7 @@ using namespace std;
 void printHeader();
 void printGrid(char grid[][3]);
 bool checkWinner(char grid[][3]);
+bool checkBox(char grid[][3], int row, int column);
 
 int main()
 {
@@ -36,27 +37,40 @@ int main()
     {
         
 
-        cout<<"Player X Turn! \n";
-
-        while(row>2 || row<0)
+        do
         {
-            cout<<"Enter row: ";
-            cin>>row;
-            if(row>2 || row<0)
+            row=-1;
+            column=-1;
+
+            cout<<"Player X Turn! \n";
+            
+            while(row>2 || row<0)
+            {
+                cout<<"Enter row: ";
+                cin>>row;
+                if(row>2 || row<0)
             {
                 cout<<"Invalid Input! Enter an integer in the range (0-2)!\n"; 
             }
-        }
+            }
         
-        while(column>2 || column<0)
-        {   
-            cout<<"Enter column: ";
-            cin>>column;
-            if(column>2 || column<0)
-            {
-                cout<<"Invalid Input! Enter an integer in the range (0-2)!\n"; 
+            while(column>2 || column<0)
+            {   
+                cout<<"Enter column: ";
+                cin>>column;
+                if(column>2 || column<0)
+                {
+                    cout<<"Invalid Input! Enter an integer in the range (0-2)!\n"; 
+                }
             }
+            
+            if(checkBox(grid, row, column))
+            {
+                cout<<"The box is already occupied! Try a different one.\n";
+            }
+            
         }
+        while(checkBox(grid, row, column));
 
         grid[row][column] = 'X';
         x++;
@@ -75,28 +89,39 @@ int main()
             break;
         }
 
-        cout<<"Player O Turn! \n";
-        
-        while(row>2 || row<0)
+        do
         {
-            cout<<"Enter row: ";
-            cin>>row;
-            if(row>2 || row<0)
-            {
-                cout<<"Invalid Input! Enter an integer in the range (0-2)!\n"; 
-            }
-        }
-        
-        while(column>2 || column<0)
-        {
-            cout<<"Enter column: ";
-            cin>>column;
-            if(column>2 || column<0)
-            {
-                cout<<"Invalid Input! Enter an integer in the range (0-2)!\n"; 
-            }
-        }
+            row=-1;
+            column=-1;
+
+            cout<<"Player O Turn! \n";
             
+            while(row>2 || row<0)
+            {
+                cout<<"Enter row: ";
+                cin>>row;
+                if(row>2 || row<0)
+                {
+                cout<<"Invalid Input! Enter an integer in the range (0-2)!\n"; 
+            }
+            }
+            
+            while(column>2 || column<0)
+            {
+                cout<<"Enter column: ";
+                cin>>column;
+                if(column>2 || column<0)
+                {
+                    cout<<"Invalid Input! Enter an integer in the range (0-2)!\n"; 
+                }
+            }
+
+            if(checkBox(grid, row, column))
+            {
+                cout<<"The box is already occupied! Try a different one.\n";
+            }
+        } while(checkBox(grid, row, column));
+
         grid[row][column] = 'O';
         x++;
         
@@ -110,6 +135,11 @@ int main()
     }
     
     return 0;
+}
+
+bool checkBox(char grid[][3], int row, int column)
+{
+    return (grid[row][column]=='X' || grid[row][column]=='O');
 }
 
 bool checkWinner(char grid[][3])
