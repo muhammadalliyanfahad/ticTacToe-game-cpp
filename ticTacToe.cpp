@@ -1,18 +1,20 @@
-#include <iostream>   // Cin and Cout
+#include <iostream>  // Cin and Cout
 #include <windows.h> // For SetConsoleOutputCP and Sleep
 #include <conio.h>   // For getch()
+#include <sstream>   // For string stream used in integer validation function
+#include <string>    // For std::string
 
 using namespace std;
 
 // ANSI Color Constants for cleaner output
-const string RESET  = "\033[0m";    // Back to normal
-const string RED    = "\033[1;31m"; // Error Messages
-const string GREEN  = "\033[1;32m"; // Win message
-const string YELLOW = "\033[1;33m"; // Prompts & draw message
+const string RESET = "\033[0m";      // Back to normal
+const string RED = "\033[1;31m";     // Error Messages
+const string GREEN = "\033[1;32m";   // Win message
+const string YELLOW = "\033[1;33m";  // Prompts & draw message
 const string MAGENTA = "\033[1;35m"; // Player X
-const string BLUE   = "\033[1;34m"; // Player O
-const string CYAN   = "\033[1;36m"; // Header & grid borders
-const string WHITE  = "\033[1;37m"; // Neutral text
+const string BLUE = "\033[1;34m";    // Player O
+const string CYAN = "\033[1;36m";    // Header & grid borders
+const string WHITE = "\033[1;37m";   // Neutral text
 
 // Function Prototypes
 void printHomescreen();
@@ -21,19 +23,18 @@ void printGrid(char grid[][3]);
 void printColoredCell(char cell);
 bool checkWinner(char grid[][3]);
 bool checkBox(char grid[][3], int row, int column);
+int getInteger(string message);
 
 int main()
 {
     // Home Screen
     printHomescreen();
-    
 
     // Initialize 3x3 board with empty spaces
     char grid[3][3] = {
         {' ', ' ', ' '},
         {' ', ' ', ' '},
-        {' ', ' ', ' '}
-    };
+        {' ', ' ', ' '}};
 
     // Draw initial empty board
     printGrid(grid);
@@ -49,16 +50,18 @@ int main()
         {
             row = -1;
             column = -1;
-            cout << MAGENTA << "\n\tPlayer X Turn!\n" << RESET;
+            cout << MAGENTA << "\n\tPlayer X Turn!\n"
+                 << RESET;
 
             // Validate row input (0-2)
             while (row > 2 || row < 0)
             {
                 cout << WHITE << "\tEnter row (0-2): " << RESET;
-                cin >> row;
+                row = getInteger("");
                 if (row > 2 || row < 0)
                 {
-                    cout << RED << "\tInvalid Input! Enter an integer in the range (0-2)!\n" << RESET;
+                    cout << RED << "\tInvalid Input! Enter an integer in the range (0-2)!\n"
+                         << RESET;
                 }
             }
 
@@ -66,17 +69,19 @@ int main()
             while (column > 2 || column < 0)
             {
                 cout << WHITE << "\tEnter column (0-2): " << RESET;
-                cin >> column;
+                column = getInteger("");
                 if (column > 2 || column < 0)
                 {
-                    cout << RED << "\tInvalid Input! Enter an integer in the range (0-2)!\n" << RESET;
+                    cout << RED << "\tInvalid Input! Enter an integer in the range (0-2)!\n"
+                         << RESET;
                 }
             }
 
             // Check if the chosen cell is already taken
             if (checkBox(grid, row, column))
             {
-                cout << YELLOW << "\tThe box is already occupied! Try a different one.\n" << RESET;
+                cout << YELLOW << "\tThe box is already occupied! Try a different one.\n"
+                     << RESET;
             }
 
         } while (checkBox(grid, row, column));
@@ -91,14 +96,16 @@ int main()
         // Check if Player X won
         if (checkWinner(grid))
         {
-            cout << GREEN << "\n\t\t\t\t\t Player X has Won!\n" << RESET;
+            cout << GREEN << "\n\t\t\t\t\t Player X has Won!\n"
+                 << RESET;
             break;
         }
 
         // Check for draw after Player X's 5th move (all 9 cells filled, x is now 10)
         if (x > 9)
         {
-            cout << YELLOW << "\n\t\t\t\t\t The Game has Drawn!\n" << RESET;
+            cout << YELLOW << "\n\t\t\t\t\t The Game has Drawn!\n"
+                 << RESET;
             break;
         }
 
@@ -107,16 +114,18 @@ int main()
         {
             row = -1;
             column = -1;
-            cout << BLUE << "\n\tPlayer O Turn!\n" << RESET;
+            cout << BLUE << "\n\tPlayer O Turn!\n"
+                 << RESET;
 
             // Validate row input (0-2)
             while (row > 2 || row < 0)
             {
                 cout << WHITE << "\tEnter row (0-2): " << RESET;
-                cin >> row;
+                row = getInteger("");
                 if (row > 2 || row < 0)
                 {
-                    cout << RED << "\tInvalid Input! Enter an integer in the range (0-2)!\n" << RESET;
+                    cout << RED << "\tInvalid Input! Enter an integer in the range (0-2)!\n"
+                         << RESET;
                 }
             }
 
@@ -124,17 +133,19 @@ int main()
             while (column > 2 || column < 0)
             {
                 cout << WHITE << "\tEnter column (0-2): " << RESET;
-                cin >> column;
+                column = getInteger("");
                 if (column > 2 || column < 0)
                 {
-                    cout << RED << "\tInvalid Input! Enter an integer in the range (0-2)!\n" << RESET;
+                    cout << RED << "\tInvalid Input! Enter an integer in the range (0-2)!\n"
+                         << RESET;
                 }
             }
 
             // Check if the chosen cell is already taken
             if (checkBox(grid, row, column))
             {
-                cout << YELLOW << "\tThe box is already occupied! Try a different one.\n" << RESET;
+                cout << YELLOW << "\tThe box is already occupied! Try a different one.\n"
+                     << RESET;
             }
 
         } while (checkBox(grid, row, column));
@@ -149,7 +160,8 @@ int main()
         // Check if Player O won
         if (checkWinner(grid))
         {
-            cout << GREEN << "\n\t\t\t\t\t Player O has Won!\n" << RESET;
+            cout << GREEN << "\n\t\t\t\t\t Player O has Won!\n"
+                 << RESET;
             break;
         }
     }
@@ -201,7 +213,6 @@ void printHeader()
     cout << "\t    ██║   ██║╚██████╗       ██║   ██║  ██║╚██████╗       ██║   ╚██████╔╝███████╗\n";
     cout << "\t    ╚═╝   ╚═╝ ╚═════╝       ╚═╝   ╚═╝  ╚═╝ ╚═════╝       ╚═╝    ╚═════╝ ╚══════╝\n";
     cout << RESET;
-   
 }
 
 // Prints a single cell colored based on its owner (Red for X, Blue for O)
@@ -230,7 +241,8 @@ void printGrid(char grid[][3])
     cout << "\n\n";
 
     // Top border
-    cout << "\t\t\t\t\t" << CYAN << "┌─────┬─────┬─────┐\n" << RESET;
+    cout << "\t\t\t\t\t" << CYAN << "┌─────┬─────┬─────┐\n"
+         << RESET;
 
     for (int i = 0; i < 3; i++)
     {
@@ -250,12 +262,14 @@ void printGrid(char grid[][3])
         if (i < 2)
         {
             cout << "\t\t\t\t\t" << CYAN
-                 << "├─────┼─────┼─────┤\n" << RESET;
+                 << "├─────┼─────┼─────┤\n"
+                 << RESET;
         }
     }
 
     // Bottom border
-    cout << "\t\t\t\t\t" << CYAN << "└─────┴─────┴─────┘\n" << RESET;
+    cout << "\t\t\t\t\t" << CYAN << "└─────┴─────┴─────┘\n"
+         << RESET;
 }
 
 // Checks all 3 rows, 3 columns, and 2 diagonals for three matching non-space marks
@@ -274,12 +288,41 @@ bool checkWinner(char grid[][3])
 
         // Diagonals
         (grid[0][0] != ' ' && grid[0][0] == grid[1][1] && grid[1][1] == grid[2][2]) ||
-        (grid[0][2] != ' ' && grid[0][2] == grid[1][1] && grid[1][1] == grid[2][0])
-    );
+        (grid[0][2] != ' ' && grid[0][2] == grid[1][1] && grid[1][1] == grid[2][0]));
 }
 
 // Returns true if the given cell is already occupied by 'X' or 'O'
 bool checkBox(char grid[][3], int row, int column)
 {
     return (grid[row][column] == 'X' || grid[row][column] == 'O');
+}
+
+// integer input validation function
+int getInteger(string message)
+{
+    while (true)
+    {
+        string userInput;
+        int number;
+
+        cout << message;
+
+        if (!getline(cin >> ws, userInput))
+        {
+            cout << YELLOW << "\nInput Stream Closed! Exiting..." << RESET;
+            exit(0);
+        }
+
+        stringstream input(userInput);
+
+        if (input >> number)
+        {
+            input >> ws;
+
+            if (input.eof())
+                return number;
+        }
+        cout << RED << "\tInvalid Input! Integer Only!\n"
+             << RESET;
+    }
 }
