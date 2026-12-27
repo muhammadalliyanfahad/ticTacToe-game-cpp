@@ -48,34 +48,34 @@ int main()
         {
             row = -1;
             column = -1;
-            cout << RED << "\nPlayer X Turn!\n" << RESET;
+            cout << RED << "\n\tPlayer X Turn!\n" << RESET;
 
             // Validate row input (0-2)
             while (row > 2 || row < 0)
             {
-                cout << WHITE << "Enter row (0-2): " << RESET;
+                cout << WHITE << "\tEnter row (0-2): " << RESET;
                 cin >> row;
                 if (row > 2 || row < 0)
                 {
-                    cout << RED << "Invalid Input! Enter an integer in the range (0-2)!\n" << RESET;
+                    cout << RED << "\tInvalid Input! Enter an integer in the range (0-2)!\n" << RESET;
                 }
             }
 
             // Validate column input (0-2)
             while (column > 2 || column < 0)
             {
-                cout << WHITE << "Enter column (0-2): " << RESET;
+                cout << WHITE << "\tEnter column (0-2): " << RESET;
                 cin >> column;
                 if (column > 2 || column < 0)
                 {
-                    cout << RED << "Invalid Input! Enter an integer in the range (0-2)!\n" << RESET;
+                    cout << RED << "\tInvalid Input! Enter an integer in the range (0-2)!\n" << RESET;
                 }
             }
 
             // Check if the chosen cell is already taken
             if (checkBox(grid, row, column))
             {
-                cout << YELLOW << "The box is already occupied! Try a different one.\n" << RESET;
+                cout << YELLOW << "\tThe box is already occupied! Try a different one.\n" << RESET;
             }
 
         } while (checkBox(grid, row, column));
@@ -90,14 +90,14 @@ int main()
         // Check if Player X won
         if (checkWinner(grid))
         {
-            cout << GREEN << "\n\t\t\t\t Player X has Won!\n" << RESET;
+            cout << GREEN << "\n\t\t\t\t\t Player X has Won!\n" << RESET;
             break;
         }
 
         // Check for draw after Player X's 5th move (all 9 cells filled, x is now 10)
         if (x > 9)
         {
-            cout << YELLOW << "\n\t\t\t\t The Game has Drawn!\n" << RESET;
+            cout << YELLOW << "\n\t\t\t\t\t The Game has Drawn!\n" << RESET;
             break;
         }
 
@@ -106,34 +106,34 @@ int main()
         {
             row = -1;
             column = -1;
-            cout << BLUE << "\nPlayer O Turn!\n" << RESET;
+            cout << BLUE << "\n\tPlayer O Turn!\n" << RESET;
 
             // Validate row input (0-2)
             while (row > 2 || row < 0)
             {
-                cout << WHITE << "Enter row (0-2): " << RESET;
+                cout << WHITE << "\tEnter row (0-2): " << RESET;
                 cin >> row;
                 if (row > 2 || row < 0)
                 {
-                    cout << RED << "Invalid Input! Enter an integer in the range (0-2)!\n" << RESET;
+                    cout << RED << "\tInvalid Input! Enter an integer in the range (0-2)!\n" << RESET;
                 }
             }
 
             // Validate column input (0-2)
             while (column > 2 || column < 0)
             {
-                cout << WHITE << "Enter column (0-2): " << RESET;
+                cout << WHITE << "\tEnter column (0-2): " << RESET;
                 cin >> column;
                 if (column > 2 || column < 0)
                 {
-                    cout << RED << "Invalid Input! Enter an integer in the range (0-2)!\n" << RESET;
+                    cout << RED << "\tInvalid Input! Enter an integer in the range (0-2)!\n" << RESET;
                 }
             }
 
             // Check if the chosen cell is already taken
             if (checkBox(grid, row, column))
             {
-                cout << YELLOW << "The box is already occupied! Try a different one.\n" << RESET;
+                cout << YELLOW << "\tThe box is already occupied! Try a different one.\n" << RESET;
             }
 
         } while (checkBox(grid, row, column));
@@ -148,7 +148,7 @@ int main()
         // Check if Player O won
         if (checkWinner(grid))
         {
-            cout << GREEN << "\n\t\t\t\t Player O has Won!\n" << RESET;
+            cout << GREEN << "\n\t\t\t\t\t Player O has Won!\n" << RESET;
             break;
         }
     }
@@ -221,43 +221,42 @@ void printColoredCell(char cell)
 }
 
 // Redraws the header and the 3x3 Tic Tac Toe board with colored borders and marks
+
 void printGrid(char grid[][3])
 {
     printHeader();
+
     cout << "\n\n";
 
-    // Row 0
-    cout << "\t\t\t\t\t" << CYAN << "     │     │     " << RESET << "\n";
-    cout << "\t\t\t\t\t  ";
-    printColoredCell(grid[0][0]);
-    cout << CYAN << "  │  " << RESET;
-    printColoredCell(grid[0][1]);
-    cout << CYAN << "  │  " << RESET;
-    printColoredCell(grid[0][2]);
-    cout << "  \n";
-    cout << "\t\t\t\t\t" << CYAN << "_____│_____│_____" << RESET << "\n";
+    // Top border
+    cout << "\t\t\t\t\t" << CYAN
+         << "┌─────┬─────┬─────┐\n" << RESET;
 
-    // Row 1
-    cout << "\t\t\t\t\t" << CYAN << "     │     │     " << RESET << "\n";
-    cout << "\t\t\t\t\t  ";
-    printColoredCell(grid[1][0]);
-    cout << CYAN << "  │  " << RESET;
-    printColoredCell(grid[1][1]);
-    cout << CYAN << "  │  " << RESET;
-    printColoredCell(grid[1][2]);
-    cout << "  \n";
-    cout << "\t\t\t\t\t" << CYAN << "_____│_____│_____" << RESET << "\n";
+    for (int i = 0; i < 3; i++)
+    {
+        // Cell contents
+        cout << "\t\t\t\t\t" << CYAN << "│" << RESET;
 
-    // Row 2
-    cout << "\t\t\t\t\t" << CYAN << "     │     │     " << RESET << "\n";
-    cout << "\t\t\t\t\t  ";
-    printColoredCell(grid[2][0]);
-    cout << CYAN << "  │  " << RESET;
-    printColoredCell(grid[2][1]);
-    cout << CYAN << "  │  " << RESET;
-    printColoredCell(grid[2][2]);
-    cout << "  \n";
-    cout << "\t\t\t\t\t" << CYAN << "     │     │     " << RESET << "\n";
+        for (int j = 0; j < 3; j++)
+        {
+            cout << "  ";
+            printColoredCell(grid[i][j]);
+            cout << "  " << CYAN << "│" << RESET;
+        }
+
+        cout << "\n";
+
+        // Horizontal divider
+        if (i < 2)
+        {
+            cout << "\t\t\t\t\t" << CYAN
+                 << "├─────┼─────┼─────┤\n" << RESET;
+        }
+    }
+
+    // Bottom border
+    cout << "\t\t\t\t\t" << CYAN
+         << "└─────┴─────┴─────┘\n" << RESET;
 }
 
 // Checks all 3 rows, 3 columns, and 2 diagonals for three matching non-space marks
