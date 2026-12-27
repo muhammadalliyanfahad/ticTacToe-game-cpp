@@ -6,9 +6,10 @@ using namespace std;
 
 // ANSI Color Constants for cleaner output
 const string RESET  = "\033[0m";    // Back to normal
-const string RED    = "\033[1;31m"; // Player X & errors
+const string RED    = "\033[1;31m"; // Error Messages
 const string GREEN  = "\033[1;32m"; // Win message
 const string YELLOW = "\033[1;33m"; // Prompts & draw message
+const string MAGENTA = "\033[1;35m"; // Player X
 const string BLUE   = "\033[1;34m"; // Player O
 const string CYAN   = "\033[1;36m"; // Header & grid borders
 const string WHITE  = "\033[1;37m"; // Neutral text
@@ -48,7 +49,7 @@ int main()
         {
             row = -1;
             column = -1;
-            cout << RED << "\n\tPlayer X Turn!\n" << RESET;
+            cout << MAGENTA << "\n\tPlayer X Turn!\n" << RESET;
 
             // Validate row input (0-2)
             while (row > 2 || row < 0)
@@ -208,7 +209,7 @@ void printColoredCell(char cell)
 {
     if (cell == 'X')
     {
-        cout << RED << cell << RESET;
+        cout << MAGENTA << cell << RESET;
     }
     else if (cell == 'O')
     {
@@ -229,8 +230,7 @@ void printGrid(char grid[][3])
     cout << "\n\n";
 
     // Top border
-    cout << "\t\t\t\t\t" << CYAN
-         << "┌─────┬─────┬─────┐\n" << RESET;
+    cout << "\t\t\t\t\t" << CYAN << "┌─────┬─────┬─────┐\n" << RESET;
 
     for (int i = 0; i < 3; i++)
     {
@@ -255,8 +255,7 @@ void printGrid(char grid[][3])
     }
 
     // Bottom border
-    cout << "\t\t\t\t\t" << CYAN
-         << "└─────┴─────┴─────┘\n" << RESET;
+    cout << "\t\t\t\t\t" << CYAN << "└─────┴─────┴─────┘\n" << RESET;
 }
 
 // Checks all 3 rows, 3 columns, and 2 diagonals for three matching non-space marks
